@@ -81,8 +81,11 @@ function criarLogo() {
   img.alt = 'logo';
   img.src = 'imagens/logo' + n + '.png';
   img.onerror = () => {
-    img.onerror = null;
-    img.src = PLACEHOLDERS[(n - 1) % PLACEHOLDERS.length];
+    img.onerror = () => {
+      img.onerror = null;
+      img.src = PLACEHOLDERS[(n - 1) % PLACEHOLDERS.length];
+    };
+    img.src = 'imagens/logo' + n + '.svg';
   };
   const tamanho = 90 + Math.random() * 220;
   img.style.width = tamanho + 'px';
